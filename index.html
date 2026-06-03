@@ -1,0 +1,329 @@
+here<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS.SEC | Free Cybersecurity Academy</title>
+  <!-- Tailwind CSS CDN for Styling -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Three.js CDN for 3D Graphics -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Font Configuration -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .heading-font {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    /* Smooth transition effect for changing tabs */
+    .view-section {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .view-hidden {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      position: absolute;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen bg-slate-950 text-slate-100 overflow-x-hidden selection:bg-emerald-500 selection:text-slate-950">
+
+  <!-- 3D WebGL Canvas Layer -->
+  <canvas id="cyber-canvas" class="absolute inset-0 z-0 pointer-events-none"></canvas>
+
+  <!-- Decorative Neon Blurs -->
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <!-- Header Navigation -->
+  <header class="relative z-10 border-b border-slate-900 bg-slate-950/60 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('landing')">
+        <!-- Shield Icon Matrix Style -->
+        <svg class="w-8 h-8 text-emerald-400 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7s0 6 8 10z"></path>
+        </svg>
+        <span class="heading-font text-xl font-bold tracking-wider bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+          NEXUS.SEC
+        </span>
+      </div>
+      <nav class="flex gap-6 sm:gap-8 text-sm font-semibold tracking-wide">
+        <button id="nav-course" onclick="switchTab('course')" class="text-slate-400 hover:text-emerald-400 transition-colors">Curriculum</button>
+        <button id="nav-interview" onclick="switchTab('interview')" class="text-slate-400 hover:text-emerald-400 transition-colors">Interview Prep</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Multi-View Frame -->
+  <main class="relative z-10 max-w-7xl mx-auto px-6 py-16">
+    
+    <!-- 1. LANDING VIEW -->
+    <section id="view-landing" class="view-section max-w-4xl mx-auto text-center space-y-8">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold uppercase tracking-widest mx-auto">
+        ⚡ Zero to Mastery • 100% Free
+      </div>
+      
+      <h1 class="heading-font text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight">
+        Master Cybersecurity.<br />
+        <span class="bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">
+          Defend the Architecture.
+        </span>
+      </h1>
+      
+      <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto font-normal leading-relaxed">
+        An elite, production-grade security curriculum designed to take you from absolute basic networking to advanced offensive exploitation operations and enterprise architectural defense.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4 pt-4">
+        <button onclick="switchTab('course')" class="px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-2 cursor-pointer transform hover:-translate-y-0.5">
+          Access Full Course <span>&rarr;</span>
+        </button>
+        <button onclick="switchTab('interview')" class="px-8 py-4 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-white font-semibold rounded-xl transition-all cursor-pointer transform hover:-translate-y-0.5">
+          Crack the Interview
+        </button>
+      </div>
+
+      <!-- Features Cards -->
+      <div class="grid md:grid-cols-3 gap-6 pt-16 text-left">
+        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-900/80 backdrop-blur-sm hover:border-emerald-500/20 transition-all group">
+          <div class="text-emerald-400 text-2xl mb-3">📡</div>
+          <h3 class="text-lg font-bold mb-2 heading-font">Zero to Architecture</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">No prior experience required. We begin explicitly at baseline TCP/IP and routing layers.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-900/80 backdrop-blur-sm hover:border-emerald-500/20 transition-all group">
+          <div class="text-emerald-400 text-2xl mb-3">⚔️</div>
+          <h3 class="text-lg font-bold mb-2 heading-font">Offensive & Defensive</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Conquer vulnerability scanning, active exploit models, and live infrastructure defense structures.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-900/80 backdrop-blur-sm hover:border-emerald-500/20 transition-all group">
+          <div class="text-emerald-400 text-2xl mb-3">🏢</div>
+          <h3 class="text-lg font-bold mb-2 heading-font">Enterprise Ready</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Engineered specifically around standard technical requirements used by modern software giants.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CURRICULUM VIEW -->
+    <section id="view-course" class="view-section view-hidden max-w-4xl mx-auto space-y-8">
+      <div>
+        <h2 class="heading-font text-3xl font-bold tracking-tight">Full Academic Blueprint</h2>
+        <p class="text-slate-400 mt-1">Our exact engineering pathway to professional enterprise-ready engineers.</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Phase 1 -->
+        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-900 backdrop-blur-md">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Phase 1: Core Foundations</span>
+          <h3 class="text-xl font-bold mt-1 mb-4 heading-font">Network Systems & Unix Internals</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-3">
+              <span class="text-cyan-400">&check;</span> Deep Packet Inspection, Hex Analysis & OSI Layer Realities
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-cyan-400">&check;</span> Advanced Linux Administration & Automation Shell Scripting
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-cyan-400">&check;</span> Asymmetric Cryptography architectures, PKI Infrastructure & TLS Mechanics
+            </li>
+          </ul>
+        </div>
+        <!-- Phase 2 -->
+        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-900 backdrop-blur-md">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Phase 2: Offensive Engineering</span>
+          <h3 class="text-xl font-bold mt-1 mb-4 heading-font">Exploitation Frameworks & Penetration Mechanics</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-3">
+              <span class="text-cyan-400">&check;</span> Weaponized Mapping: Active/Passive Recon & Advanced Nmap Logic
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-cyan-400">&check;</span> The OWASP Top 10 Blueprint: Broken Access Control & SSRF Breakouts
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-cyan-400">&check;</span> Memory Corruptions, Buffer Overflow Tactics, & Shellcode Design
+            </li>
+          </ul>
+        </div>
+        <!-- Phase 3 -->
+        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-900 backdrop-blur-md">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Phase 3: Active Defense</span>
+          <h3 class="text-xl font-bold mt-1 mb-4 heading-font">Incident Containment & System Hardening</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-3">
+              <span class="text-cyan-400">&check;</span> SIEM Architectures: Writing Splunk Rules & Elastic Threat Hunting
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-cyan-400">&check;</span> Zero Trust Topologies: Micro-segmentation & Identity Control Tiers
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-cyan-400">&check;</span> Memory Forensics, Host Log Analysis & Malware Sandbox Operations
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERVIEW PREP VIEW -->
+    <section id="view-interview" class="view-section view-hidden max-w-4xl mx-auto space-y-8">
+      <div>
+        <h2 class="heading-font text-3xl font-bold tracking-tight">Technical Interview Simulator</h2>
+        <p class="text-slate-400 mt-1">Deep architectural breakdowns of enterprise interview questions.</p>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Question 1 -->
+        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-900 backdrop-blur-md space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-bold text-lg">Q:</span>
+            <h4 class="text-lg font-bold text-slate-100 heading-font">What exactly happens from a cryptographic perspective during a TLS 1.3 handshake?</h4>
+          </div>
+          <div class="pl-6 border-l border-slate-800 space-y-2 text-sm">
+            <p class="font-bold text-xs uppercase tracking-wider text-slate-500">Deep Technical Answer:</p>
+            <p class="text-slate-300 leading-relaxed">
+              Unlike TLS 1.2 which requires multiple round-trips, TLS 1.3 completes the handshake in a single round-trip (1-RTT). The client issues a <code class="text-emerald-400 bg-emerald-950/40 px-1 py-0.5 rounded">ClientHello</code> that immediately contains its supported cryptographic suites alongside its **Key Share** prediction (typically using ephemeral Diffie-Hellman parameters).
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              The server evaluates the parameters and responds via <code class="text-slate-400 bg-slate-900 px-1 py-0.5 rounded">ServerHello</code> with its own Key Share choosing the matching cipher scheme. At this point, before any public keys or certificates are verified, both machines use the combined key shares to compute standard symmetric session keys. All following data—including the server's identity certificate and signatures—is fully encrypted.
+            </p>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="p-6 rounded-2xl bg-slate-900/40 border border-slate-900 backdrop-blur-md space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="text-emerald-400 font-bold text-lg">Q:</span>
+            <h4 class="text-lg font-bold text-slate-100 heading-font">How do you systematically counter internal lateral movement following a perimeter breach?</h4>
+          </div>
+          <div class="pl-6 border-l border-slate-800 space-y-2 text-sm">
+            <p class="font-bold text-xs uppercase tracking-wider text-slate-500">Deep Technical Answer:</p>
+            <p class="text-slate-300 leading-relaxed">
+              Mitigating lateral migration depends heavily on **Micro-segmentation** and enforcing a rigid **Zero Trust Enterprise Network Topology**. By dividing infrastructure into compartmentalized logical zones guarded by hyper-specific Internal Next-Gen Firewalls, you strip out any broad internal trust configurations.
+            </p>
+            <p class="text-slate-300 leading-relaxed">
+              Additionally, deploy strict Least Privilege principles across all local domains (e.g., Active Directory / Kerberos environments). Restrict workstation-to-workstation communication channels, monitor for unauthorized remote administrative execution attempts (like Remote PowerShell or WMI scripts), and systematically utilize dynamic Endpoint Detection and Response (EDR) modules to instantly isolate endpoints showing credential dumping indicators.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- --- 3D INTERACTIVE GRAPHICS ENGINE SCRIPT --- -->
+  <script>
+    // --- Application Router Logic ---
+    function switchTab(tabId) {
+      // Hide all content blocks smoothly
+      const sections = ['landing', 'course', 'interview'];
+      sections.forEach(s => {
+        const el = document.getElementById(`view-${s}`);
+        el.classList.add('view-hidden');
+      });
+      
+      // Reset navigation links colors
+      document.getElementById('nav-course').className = 'text-slate-400 hover:text-emerald-400 transition-colors';
+      document.getElementById('nav-interview').className = 'text-slate-400 hover:text-emerald-400 transition-colors';
+
+      // Un-hide the chosen target block
+      const target = document.getElementById(`view-${tabId}`);
+      target.classList.remove('view-hidden');
+
+      // Highlight running menu track
+      if(tabId === 'course') document.getElementById('nav-course').className = 'text-emerald-400 font-semibold';
+      if(tabId === 'interview') document.getElementById('nav-interview').className = 'text-emerald-400 font-semibold';
+      
+      // Auto-scroll window view back up to top safely
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Three.js 3D Cyber Particle Scene System ---
+    let scene, camera, renderer, particleSystem;
+    let mouseX = 0, mouseY = 0;
+
+    function init3D() {
+      const canvas = document.getElementById('cyber-canvas');
+      
+      // Setup base Scene and Camera configurations
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 5;
+
+      // WebGL Renderer with canvas anchoring
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Construct Particle Geometric Cloud
+      const particleCount = 2500;
+      const geometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(particleCount * 3);
+
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        // Distribute particle locations symmetrically across deep spaces
+        positions[i] = (Math.random() - 0.5) * 12;     // X axis range
+        positions[i + 1] = (Math.random() - 0.5) * 12; // Y axis range
+        positions[i + 2] = (Math.random() - 0.5) * 10; // Z axis range
+      }
+
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+      // Style particles with specific Matrix-Cyan color arrays
+      const material = new THREE.PointsMaterial({
+        color: 0x00ffcc,
+        size: 0.025,
+        transparent: true,
+        opacity: 0.65,
+        depthWrite: false
+      });
+
+      particleSystem = new THREE.Points(geometry, material);
+      scene.add(particleSystem);
+
+      // Track Mouse Positioning for Interactive Rotation Parallax
+      document.addEventListener('mousemove', (event) => {
+        mouseX = (event.clientX / window.innerWidth) - 0.5;
+        mouseY = (event.clientY / window.innerHeight) - 0.5;
+      });
+
+      // Handle Display Scalings and Window Resize adjustments dynamically
+      window.addEventListener('resize', onWindowResize);
+
+      // Trigger standard Animation Rendering execution loops
+      animate();
+    }
+
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      const elapsed = Date.now() * 0.0002;
+
+      // Passive baseline rotations over time
+      particleSystem.rotation.x = elapsed * 0.2;
+      particleSystem.rotation.y = elapsed * 0.1;
+
+      // Parallax effect: Shift camera position smoothly according to user mouse location
+      camera.position.x += (mouseX * 1.5 - camera.position.x) * 0.05;
+      camera.position.y += (-mouseY * 1.5 - camera.position.y) * 0.05;
+      camera.lookAt(scene.position);
+
+      renderer.render(scene, camera);
+    }
+
+    // Startup the 3D Engine automatically when layout mounts
+    window.onload = () => {
+      init3D();
+    };
+  </script>
+</body>
+</html>
